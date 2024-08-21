@@ -1,0 +1,4 @@
+#ifndef CLIENT_SENDER_H
+#define CLIENT_SENDER_H
+
+#endif //CLIENT_SENDER_H
