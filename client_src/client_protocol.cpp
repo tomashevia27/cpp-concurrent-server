@@ -25,6 +25,7 @@ int ProtocoloCliente::pedirCaja(const std::string& username, int id_box) {
 
     skt.sendall(&mensaje,mensaje.size(),&was_closed);
     // ver como manejar aca ---------------------------------------------
+    return 0; //¿?
 }
 
 bool ProtocoloCliente::conexionAbierta() { return !was_closed; }
