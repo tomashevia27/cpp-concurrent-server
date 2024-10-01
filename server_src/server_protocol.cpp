@@ -1,6 +1,8 @@
 #include "server_protocol.h"
-#include <arpa/inet.h>
+
 #include <stdexcept>
+
+#include <arpa/inet.h>
 
 void ServerProtocol::sendByte(Socket& socket, const unsigned char byte) {
     bool was_closed = false;
@@ -11,9 +13,10 @@ void ServerProtocol::sendByte(Socket& socket, const unsigned char byte) {
 
 void ServerProtocol::sendString(Socket& socket, const std::string& command) {
     bool was_closed = false;
-    
+
     uint16_t string_length = htons(uint16_t(command.size()));
-    int bytes_enviados = socket.sendall((const void*)(&string_length), sizeof(uint16_t), &was_closed);
+    int bytes_enviados =
+            socket.sendall((const void*)(&string_length), sizeof(uint16_t), &was_closed);
     if (bytes_enviados <= 0)
         throw std::runtime_error("Error al enviar la información");
 
@@ -25,12 +28,12 @@ void ServerProtocol::sendString(Socket& socket, const std::string& command) {
 void ServerProtocol::sendReward(Socket& socket, const std::string& message) {
     sendByte(socket, 0x06);
     sendByte(socket, 0x04);
-    
+
     size_t pos = message.find(" picked up a ");
-    
+
     std::string player_name = message.substr(0, pos);
 
-    std::string reward_str = message.substr(pos + 13); // " picked up a " tiene 13 caracteres
+    std::string reward_str = message.substr(pos + 13);  // " picked up a " tiene 13 caracteres
     uint8_t reward_id = (uint8_t)(std::stoi(reward_str));
 
     sendString(socket, player_name);
@@ -39,8 +42,8 @@ void ServerProtocol::sendReward(Socket& socket, const std::string& message) {
 }
 
 void ServerProtocol::sendNewBox(Socket& socket) {
-    sendByte(socket, 0x06);  
-    sendByte(socket, 0x05);  
+    sendByte(socket, 0x06);
+    sendByte(socket, 0x05);
 }
 
 

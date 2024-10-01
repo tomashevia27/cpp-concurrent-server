@@ -1,13 +1,18 @@
 #include "acceptor.h"
+
 #include "../common_src/liberror.h"
 
-Acceptor::Acceptor(Socket& server_socket, ThreadSafeList<Client*>& clients, Queue<std::tuple<std::string, uint8_t>>& client_commands_queue) : server_socket(server_socket), clients(clients), client_commands_queue(client_commands_queue), _keep_running(true) {}
+Acceptor::Acceptor(Socket& server_socket, ThreadSafeList<Client*>& clients,
+                   Queue<std::tuple<std::string, uint8_t>>& client_commands_queue):
+        server_socket(server_socket),
+        clients(clients),
+        client_commands_queue(client_commands_queue) {}
 
-void Acceptor::run(){
+void Acceptor::run() {
     try {
         while (_keep_running) {
             Socket skt(server_socket.accept());
-            
+
             Client* client = new Client(std::move(skt), client_commands_queue);
             clients.add(client);
 
@@ -22,30 +27,15 @@ void Acceptor::run(){
 }
 
 void Acceptor::reap_dead() {
-    clients.remove_if([](Client* client) {
-        return client->is_dead();
-    });
+    clients.remove_if([](Client* client) { return client->is_dead(); });
 }
 
 void Acceptor::shutdown() {
-    for (auto& c : clients) {
-        c->kill();  
-        c->client_join();  
+    for (auto& c: clients) {
+        c->kill();
+        c->client_join();
     }
-    clients.clear();  
+    clients.clear();
 }
 
-void Acceptor::stop() {
-    _keep_running = false;  
-}
-
-
-
-
-
-
-
-
-
-
-
+void Acceptor::stop() { _keep_running = false; }

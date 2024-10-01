@@ -18,14 +18,84 @@ int ProtocoloCliente::pedirCaja(const std::string& username, int id_box) {
 
     uint16_t username_size = htons(username.size());
     mensaje.append((char*)(&username_size), sizeof(username_size));
-    
+
     mensaje.append(username);
 
     mensaje.push_back(static_cast<char>(id_box));
 
-    skt.sendall(&mensaje,mensaje.size(),&was_closed);
-    // ver como manejar aca ---------------------------------------------
-    return 0; //¿?
+    int bytes_enviados = skt.sendall(&mensaje, mensaje.size(), &was_closed);
+    if (bytes_enviados <= 0 || was_closed)
+        return -1;
+
+    return 0;
+}
+
+std::string getWeaponName(char reward_id) {
+    switch (reward_id) {
+        case 0x10:
+            return "Bazooka";
+        case 0x11:
+            return "Chainsaw";
+        case 0x12:
+            return "Death ray";
+        case 0x13:
+            return "Shotgun";
+        default:
+            return "";
+    }
+}
+
+void ProtocoloCliente::recibirMensajes(int n) {
+    bool was_closed = false;
+    while (conexionAbierta() && n > 0) {
+
+        char byte;
+        int r = skt.recvsome(&byte, sizeof(char), &was_closed);
+        if (r != sizeof(char) || byte != 0x06 || !was_closed) {
+            std::cerr << "Error: conexión cerrada o fallo en la recepción del header." << std::endl;
+            break;
+        }
+
+        r = skt.recvsome(&byte, sizeof(char), &was_closed);
+        if (r != sizeof(char) || !was_closed) {
+            std::cerr << "Error: conexión cerrada o fallo en la recepción del header." << std::endl;
+            break;
+        }
+
+        if (byte == 0x04) {
+            uint16_t name_length;
+            r = skt.recvsome((char*)(&name_length), sizeof(name_length), &was_closed);
+            if (r != sizeof(name_length) || was_closed) {
+                std::cerr << "Error: fallo en la recepción de la longitud del nombre." << std::endl;
+                break;
+            }
+            name_length = ntohs(name_length);
+
+            std::vector<char> player_name(name_length);
+            r = skt.recvsome(player_name.data(), name_length, &was_closed);
+            if (r != name_length || was_closed) {
+                std::cerr << "Error: fallo en la recepción del nombre del jugador." << std::endl;
+                break;
+            }
+
+            char reward_id;
+            r = skt.recvsome(&reward_id, sizeof(reward_id), &was_closed);
+            if (r != sizeof(reward_id) || was_closed) {
+                std::cerr << "Error: fallo en la recepción del ID de recompensa." << std::endl;
+                break;
+            }
+
+            std::string weapon_name = getWeaponName(reward_id);
+
+            std::cout << std::string(player_name.begin(), player_name.end()) << " picked up a "
+                      << weapon_name << std::endl;
+
+        } else if (byte == 0x05) {
+            std::cout << "A new box has appeared" << std::endl;
+        } else {
+            std::cerr << "Error: tipo de mensaje desconocido." << std::endl;
+        }
+    }
 }
 
 bool ProtocoloCliente::conexionAbierta() { return !was_closed; }

@@ -28,7 +28,7 @@ public:
     template <typename Function>
     void for_each(Function func) const {
         std::lock_guard<std::mutex> lock(mtx);
-        for (const auto& client : list) {
+        for (const auto& client: list) {
             func(client);
         }
     }
@@ -45,21 +45,13 @@ public:
         list.clear();
     }
 
-        // Métodos para obtener iteradores
-    typename std::list<T>::iterator begin() {
-        return list.begin();
-    }
+    // Métodos para obtener iteradores
+    typename std::list<T>::iterator begin() { return list.begin(); }
 
-    typename std::list<T>::iterator end() {
-        return list.end();
-    }
+    typename std::list<T>::iterator end() { return list.end(); }
 
-    typename std::list<T>::const_iterator begin() const {
-        return list.begin();
-    }
+    typename std::list<T>::const_iterator begin() const { return list.begin(); }
 
-    typename std::list<T>::const_iterator end() const {
-        return list.end();
-    }
+    typename std::list<T>::const_iterator end() const { return list.end(); }
 };
-#endif //THREAD_SAFE_LIST_H
+#endif  // THREAD_SAFE_LIST_H

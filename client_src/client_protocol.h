@@ -19,6 +19,8 @@ public:
 
     int pedirCaja(const std::string& username, int id_box);
 
+    void recibirMensajes(int n);
+
     bool conexionAbierta();
 
     void cerrarConexion();

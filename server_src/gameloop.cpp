@@ -1,11 +1,13 @@
 #include "gameloop.h"
-#include <iostream>
+
 #include <chrono>
+#include <iostream>
 #include <string>
 
-Gameloop::Gameloop(Queue<std::tuple<std::string, uint8_t>>& client_commands_queue, ThreadSafeList<Client*>& clients)
-    : client_commands_queue(client_commands_queue), clients(clients){
-        initializeBoxes();
+Gameloop::Gameloop(Queue<std::tuple<std::string, uint8_t>>& client_commands_queue,
+                   ThreadSafeList<Client*>& clients):
+        client_commands_queue(client_commands_queue), clients(clients) {
+    initializeBoxes();
 }
 
 void Gameloop::initializeBoxes() {
@@ -17,31 +19,29 @@ void Gameloop::initializeBoxes() {
 
 void Gameloop::processClientCommands() {
     std::tuple<std::string, uint8_t> command;
-    while (client_commands_queue.try_pop(command)) { // No bloquea si la cola está vacía
-        std::string nombre_jugador = std::get<0>(command);  // Extrae el primer elemento (string)
-        uint8_t box_id = std::get<1>(command); 
-        
+    while (client_commands_queue.try_pop(command)) {
+        std::string nombre_jugador = std::get<0>(command);
+        uint8_t box_id = std::get<1>(command);
+
         auto& box = boxes[box_id - 0x10];
         if (box.available) {
-            box.available = false;                  
-            box.remaining_ticks = box.respawn_time; // Iniciar tiempo de reaparición
-            
+            box.available = false;
+            box.remaining_ticks = box.respawn_time;
+
             std::string mensaje = nombre_jugador + " picked up a " + box.item;
             std::cout << mensaje << std::endl;
             sendMessageToAllClients(mensaje);
-        } /*else { // este else no va creo
-            sendMessageToAllClients(mensaje);
-        }*/
+        }
     }
 }
 
 void Gameloop::updateBoxes() {
-    for (auto& box : boxes) {
-        if (!box.available) { // Si la caja no está disponible, reducimos el tiempo restante
+    for (auto& box: boxes) {
+        if (!box.available) {
             box.remaining_ticks--;
             if (box.remaining_ticks <= 0) {
-                box.available = true;  // La caja reaparece
-                
+                box.available = true;
+
                 std::string mensaje = "A new box has appeared";
                 std::cout << mensaje << std::endl;
                 sendMessageToAllClients(mensaje);
@@ -51,16 +51,15 @@ void Gameloop::updateBoxes() {
 }
 
 void Gameloop::sendMessageToAllClients(const std::string& message) {
-    clients.for_each([&message](Client* client) {
-        client->getQueueServerMsg().push(message);
-    });
+    clients.for_each([&message](Client* client) { client->getQueueServerMsg().push(message); });
 }
 
-void Gameloop::run(){
+void Gameloop::run() {
     while (_keep_running) {
         processClientCommands();
         updateBoxes();
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(200)); // Control del tiempo (5 iteraciones por segundo)
+        std::this_thread::sleep_for(
+                std::chrono::milliseconds(200));  // Control del tiempo (5 iteraciones por segundo)
     }
 }

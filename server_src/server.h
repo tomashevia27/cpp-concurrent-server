@@ -2,11 +2,13 @@
 #define SERVER_H
 
 #include <string>
+#include <tuple>
 
-//#include "server_protocol.h"
-#include "../common_src/socket.h"
-#include "../common_src/queue.h"
+// #include "server_protocol.h"
 #include "../common_src/listThreadSafe.h"
+#include "../common_src/queue.h"
+#include "../common_src/socket.h"
+
 #include "acceptor.h"
 #include "gameloop.h"
 
@@ -20,10 +22,9 @@ private:
     Gameloop gameloop;
 
 public:
-    // Construye el server.
     explicit Server(const std::string& servname);
 
     ~Server();
 };
 
-#endif //SERVER_H
+#endif  // SERVER_H
