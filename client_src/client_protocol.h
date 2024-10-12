@@ -17,7 +17,7 @@ private:
 public:
     ProtocoloCliente(const std::string& hostname, const std::string& servname);
 
-    int pedirCaja(const std::string& username, int id_box);
+    void pedirCaja(const std::string& username, int id_box);
 
     void recibirMensajes(int n);
 

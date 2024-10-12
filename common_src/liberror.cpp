@@ -1,6 +1,6 @@
 /*
  * Este es un hack alrededor de un bug de G++ que, a pesar de decirle
- * que use un estándar (véase el Makefile), igualmente usa código
+ * que use un estándar (véase el MakefileThreads), igualmente usa código
  * que es especifico de GNU (y no POSIX).
  *
  * En particular esto afecta a la funcion `strerror_r`.

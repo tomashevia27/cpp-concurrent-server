@@ -28,8 +28,6 @@ public:
     void reap_dead();  // podria ser privada ¿?
 
     void shutdown();  // podria ser privada ¿?
-
-    void stop() override;
 };
 
 #endif  // ACCEPTOR_H

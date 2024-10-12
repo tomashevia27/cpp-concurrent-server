@@ -2,6 +2,8 @@
 
 #include <vector>
 
+#include <sys/socket.h>
+
 #include "../common_src/queue.h"
 
 #include "acceptor.h"
@@ -10,12 +12,13 @@ Server::Server(const std::string& servname):
         socket(servname.c_str()),
         acceptor(socket, clients, client_commands_queue),
         gameloop(client_commands_queue, clients) {
-    acceptor.run();
-    gameloop.run();
+    acceptor.start();
+    gameloop.start();
 }
 
 Server::~Server() {
-    acceptor.stop();
+    socket.shutdown(SHUT_RDWR);  // al cerrar el socket, el Acceptor catchea la excepcion y se
+                                 // encarga de terminar todo.
     gameloop.stop();
     acceptor.join();
     gameloop.join();

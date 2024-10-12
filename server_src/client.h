@@ -26,9 +26,10 @@ private:
 public:
     Client(Socket&& skt, Queue<std::tuple<std::string, uint8_t>>& client_commands_queue);
     bool is_dead();
-    Queue<std::string, std::deque<std::string>>& getQueueServerMsg();
+    // Queue<std::string, std::deque<std::string>>& getQueueServerMsg();
     void client_join();
     void kill();
+    void pushMessage(const std::string& message);
 
     Client(const Client&) = delete;
     Client& operator=(const Client&) = delete;

@@ -18,7 +18,6 @@ public:
 
     // Comienza el proceso donde el usuario realizara las compras.
     // Se le pide al usuario la orden de compra, y se imprime el inventario del usuario.
-    // Si se ingresa "q", se cierra la conexion.
     void run();
 };
 

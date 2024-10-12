@@ -1,26 +1,32 @@
 #include "client.h"
 
+#include <sys/socket.h>
+
 Client::Client(Socket&& skt, Queue<std::tuple<std::string, uint8_t>>& client_commands_queue):
         skt_client(std::move(skt)),
-        queue_server_msg(),
         client_commands_queue(client_commands_queue),
         receiver(skt_client, client_commands_queue),
         sender(skt_client, queue_server_msg),
         dead(false) {
-    receiver.run();
-    sender.run();
+    receiver.start();
+    sender.start();
 }
 
-bool Client::is_dead() { return dead; }
-
-Queue<std::string, std::deque<std::string>>& Client::getQueueServerMsg() {
-    return queue_server_msg;
-}
+void Client::pushMessage(const std::string& message) { queue_server_msg.push(message); }
 
 void Client::kill() {
-    receiver.stop();
+    if (receiver.is_alive())
+        receiver.stop();
     sender.stop();
+    queue_server_msg.close();
+    skt_client.shutdown(SHUT_RDWR);
     dead = true;
+}
+
+bool Client::is_dead() {
+    if (!dead && !receiver.is_alive())
+        kill();
+    return dead;
 }
 
 void Client::client_join() {
@@ -29,8 +35,10 @@ void Client::client_join() {
 }
 
 Client::~Client() {
-    receiver.stop();
-    sender.stop();
+    if (receiver.is_alive())
+        receiver.stop();
+    if (sender.is_alive())
+        sender.stop();
     receiver.join();
     sender.join();
 }

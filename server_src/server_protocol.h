@@ -20,6 +20,7 @@ public:
     static void sendNewBox(Socket& socket);
 
     static std::tuple<std::string, uint8_t> receiveData(Socket& socket);
+    static void sendMessage(Socket& socket, std::string basicString);
 };
 
 #endif  // SERVER_PROTOCOL_H

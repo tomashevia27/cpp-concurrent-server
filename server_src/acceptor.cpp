@@ -1,5 +1,7 @@
 #include "acceptor.h"
 
+#include <sys/socket.h>
+
 #include "../common_src/liberror.h"
 
 Acceptor::Acceptor(Socket& server_socket, ThreadSafeList<Client*>& clients,
@@ -19,15 +21,22 @@ void Acceptor::run() {
             reap_dead();
         }
     } catch (LibError& le) {
-        // Manejar errores de aceptación esperados
+        reap_dead();
+        shutdown();
     } catch (std::exception& e) {
         std::cerr << "Error en Acceptor: " << e.what() << std::endl;
     }
-    shutdown();
+    shutdown();  // ¿? llega en algun momento a aca ¿?
 }
 
 void Acceptor::reap_dead() {
-    clients.remove_if([](Client* client) { return client->is_dead(); });
+    clients.remove_if([](Client* client) {
+        if (client->is_dead()) {
+            delete client;  // Eliminar cliente
+            return true;
+        }
+        return false;
+    });
 }
 
 void Acceptor::shutdown() {
@@ -37,5 +46,3 @@ void Acceptor::shutdown() {
     }
     clients.clear();
 }
-
-void Acceptor::stop() { _keep_running = false; }

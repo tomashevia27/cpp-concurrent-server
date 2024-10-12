@@ -11,10 +11,18 @@ Gameloop::Gameloop(Queue<std::tuple<std::string, uint8_t>>& client_commands_queu
 }
 
 void Gameloop::initializeBoxes() {
-    boxes.push_back({0x10, "Bazooka", 15, 0, true});
-    boxes.push_back({0x11, "Chainsaw", 5, 0, true});
-    boxes.push_back({0x12, "Death ray", 20, 0, true});
-    boxes.push_back({0x13, "Shotgun", 10, 0, true});
+    // chequear lo del id, raro que repita dos veces!
+    boxes[1] = {"Bazooka", 15, 0, true};
+    boxes[2] = {"Chainsaw", 5, 0, true};
+    boxes[3] = {"Death ray", 20, 0, true};
+    boxes[4] = {"Shotgun", 10, 0, true};
+}
+
+void Gameloop::sendMessageToAllClients(const std::string& message) {
+    for (Client* client: clients) {
+        if (!client->is_dead())
+            client->pushMessage(message);
+    }
 }
 
 void Gameloop::processClientCommands() {
@@ -23,12 +31,12 @@ void Gameloop::processClientCommands() {
         std::string nombre_jugador = std::get<0>(command);
         uint8_t box_id = std::get<1>(command);
 
-        auto& box = boxes[box_id - 0x10];
-        if (box.available) {
-            box.available = false;
-            box.remaining_ticks = box.respawn_time;
+        auto box = boxes.find(box_id);
+        if (box != boxes.end() && box->second.available) {
+            box->second.available = false;
+            box->second.remaining_ticks = box->second.respawn_time;
 
-            std::string mensaje = nombre_jugador + " picked up a " + box.item;
+            std::string mensaje = nombre_jugador + " picked up a " + box->second.item;
             std::cout << mensaje << std::endl;
             sendMessageToAllClients(mensaje);
         }
@@ -36,7 +44,7 @@ void Gameloop::processClientCommands() {
 }
 
 void Gameloop::updateBoxes() {
-    for (auto& box: boxes) {
+    for (auto& [id, box]: boxes) {
         if (!box.available) {
             box.remaining_ticks--;
             if (box.remaining_ticks <= 0) {
@@ -50,9 +58,9 @@ void Gameloop::updateBoxes() {
     }
 }
 
-void Gameloop::sendMessageToAllClients(const std::string& message) {
-    clients.for_each([&message](Client* client) { client->getQueueServerMsg().push(message); });
-}
+// void Gameloop::sendMessageToAllClients(const std::string& message) {
+//     clients.for_each([&message](Client* client) { client->getQueueServerMsg().push(message); });
+// }
 
 void Gameloop::run() {
     while (_keep_running) {
