@@ -7,12 +7,12 @@
 #include <tuple>
 #include <utility>
 
+#include "../common_src/message.h"
 #include "../common_src/queue.h"
 #include "../common_src/socket.h"
 
 #include "client_receiver.h"
 #include "client_sender.h"
-#include "message.h"
 
 class Client {
 private:
@@ -23,6 +23,7 @@ private:
     Queue<std::tuple<std::string, uint8_t>>& client_commands_queue;
     Receiver receiver;
     Sender sender;
+    // cppcheck-suppress unusedStructMember
     bool dead;
 
 public:

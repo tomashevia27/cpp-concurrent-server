@@ -44,60 +44,57 @@ std::string getWeaponName(char reward_id) {
     }
 }
 
-void ProtocoloCliente::recibirMensajes(int n) {
-    bool was_closed = false;
-    while (conexionAbierta() && n > 0) {
+char ProtocoloCliente::recibirByte() {
+    char byte;
+    int r = skt.recvall(&byte, sizeof(byte), &was_closed);
+    if (r != sizeof(byte) || was_closed) {
+        std::cerr << "Error: fallo en la recepción del ID de recompensa." << std::endl;
+    }
+    return byte;
+}
 
-        char byte;
-        int r = skt.recvall(&byte, sizeof(char), &was_closed);
-        if (r != sizeof(char) || byte != 0x06 || was_closed) {
-            std::cerr << "Error: conexión cerrada o fallo en la recepción del header." << std::endl;
-            break;
-        }
+std::string ProtocoloCliente::recibirString() {
+    uint16_t string_length;
+    int r = skt.recvall((char*)(&string_length), sizeof(string_length), &was_closed);
+    if (r != sizeof(string_length) || was_closed) {
+        std::cerr << "Error: fallo en la recepción de la longitud del nombre." << std::endl;
+    }
+    string_length = ntohs(string_length);
 
-        r = skt.recvall(&byte, sizeof(char), &was_closed);
-        if (r != sizeof(char) || was_closed) {
-            std::cerr << "Error: conexión cerrada o fallo en la recepción del header." << std::endl;
-            break;
-        }
+    std::string buffer(string_length, '\0');
+    r = skt.recvall(buffer.data(), string_length, &was_closed);
+    if (r != string_length || was_closed) {  // chequear esto!!!!
+        throw std::runtime_error("Error: fallo en la recepción del nombre del jugador.");
+    }
+    return buffer;
+}
 
-        if (byte == 0x04) {
-            uint16_t name_length;
-            r = skt.recvall((char*)(&name_length), sizeof(name_length), &was_closed);
-            if (r != sizeof(name_length) || was_closed) {
-                std::cerr << "Error: fallo en la recepción de la longitud del nombre." << std::endl;
-                break;
-            }
-            name_length = ntohs(name_length);
+Message ProtocoloCliente::recibirMensaje() {
+    char first_byte = recibirByte();
+    if (first_byte != 0x06) {
+        // nose si esto es correcto del todo
+        throw std::runtime_error("Error: byte de inicio no válido.");
+    }
+    char second_byte = recibirByte();
 
-            std::vector<char> player_name(name_length);
-            r = skt.recvall(player_name.data(), name_length, &was_closed);
-            if (r != name_length || was_closed) {
-                std::cerr << "Error: fallo en la recepción del nombre del jugador." << std::endl;
-                break;
-            }
+    if (second_byte == 0x04) {
+        const std::string& player_name = recibirString();
+        char reward_id = recibirByte();
+        std::string weapon_name = getWeaponName(reward_id);
+        // esto del weapon name por ahi deberia estar dentro del mensaje?¡??
 
-            char reward_id;
-            r = skt.recvall(&reward_id, sizeof(reward_id), &was_closed);
-            if (r != sizeof(reward_id) || was_closed) {
-                std::cerr << "Error: fallo en la recepción del ID de recompensa." << std::endl;
-                break;
-            }
+        Message received_message(player_name, weapon_name);
+        return received_message;
 
-            std::string weapon_name = getWeaponName(reward_id);
-
-            std::cout << std::string(player_name.begin(), player_name.end()) << " picked up a "
-                      << weapon_name << std::endl;
-
-        } else if (byte == 0x05) {
-            std::cout << "A new box has appeared" << std::endl;
-        } else {
-            std::cerr << "Error: tipo de mensaje desconocido." << std::endl;
-        }
-        n--;
+    } else if (second_byte == 0x05) {
+        Message received_message;
+        return received_message;
+    } else {
+        // tambien chequear esto!!!!!
+        throw std::runtime_error("Error: tipo de mensaje desconocido.");
     }
 }
 
-bool ProtocoloCliente::conexionAbierta() { return !was_closed; }
+bool ProtocoloCliente::conexionAbierta() const { return !was_closed; }
 
 void ProtocoloCliente::cerrarConexion() { was_closed = true; }

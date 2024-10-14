@@ -4,11 +4,10 @@
 #include <deque>
 #include <string>
 
+#include "../common_src/message.h"
 #include "../common_src/queue.h"
 #include "../common_src/socket.h"
 #include "../common_src/thread.h"
-
-#include "message.h"
 
 class Sender: public Thread {
 private:

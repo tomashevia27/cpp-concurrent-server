@@ -9,6 +9,9 @@ class Cliente {
 private:
     ProtocoloCliente protocolo;
 
+    void enviarMensaje(const std::string& user_name, const std::string& user_input);
+    void recibirMensajes(const std::string& user_input);
+
 public:
     // Construye al cliente y al ProtocoloCliente
     // Recibe el mensaje de bienvenida del servidor, si es que logro conectarse.

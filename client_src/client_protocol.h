@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
+#include "../common_src/message.h"
 #include "../common_src/socket.h"
 
 class ProtocoloCliente {
@@ -19,11 +20,15 @@ public:
 
     void pedirCaja(const std::string& username, int id_box);
 
-    void recibirMensajes(int n);
+    char recibirByte();
 
-    bool conexionAbierta();
+    std::string recibirString();
+
+    Message recibirMensaje();
+
+    bool conexionAbierta() const;
 
     void cerrarConexion();
 };
 
-#endif
+#endif  // CLIENT_PROTOCOL_H

@@ -5,9 +5,8 @@
 #include <string>
 #include <tuple>
 
+#include "../common_src/message.h"
 #include "../common_src/socket.h"
-
-#include "message.h"
 
 class ServerProtocol {
 public:

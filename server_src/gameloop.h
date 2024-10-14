@@ -7,11 +7,11 @@
 #include <vector>
 
 #include "../common_src/listThreadSafe.h"
+#include "../common_src/message.h"
 #include "../common_src/queue.h"
 #include "../common_src/thread.h"
 
 #include "client.h"
-#include "message.h"
 
 struct Box {
     // cppcheck-suppress unusedStructMember
