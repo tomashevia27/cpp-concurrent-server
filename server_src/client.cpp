@@ -12,12 +12,14 @@ Client::Client(Socket&& skt, Queue<std::tuple<std::string, uint8_t>>& client_com
     sender.start();
 }
 
-void Client::pushMessage(const std::string& message) { queue_server_msg.push(message); }
+// void Client::pushMessage(const std::string& message) { queue_server_msg.push(message); }
+void Client::pushMessage(const Message& message) { queue_server_msg.push(message); }
 
 void Client::kill() {
     if (receiver.is_alive())
         receiver.stop();
-    sender.stop();
+    if (sender.is_alive())
+        sender.stop();
     queue_server_msg.close();
     skt_client.shutdown(SHUT_RDWR);
     dead = true;

@@ -8,13 +8,15 @@
 #include "../common_src/socket.h"
 #include "../common_src/thread.h"
 
+#include "message.h"
+
 class Sender: public Thread {
 private:
     Socket& skt_client;
-    Queue<std::string, std::deque<std::string>>& queue_server_msg;
+    Queue<Message, std::deque<Message>>& queue_server_msg;
 
 public:
-    Sender(Socket& skt, Queue<std::string, std::deque<std::string>>& queue_server_msg);
+    Sender(Socket& skt, Queue<Message, std::deque<Message>>& queue_server_msg);
     void run() override;
 
     Sender(const Sender&) = delete;

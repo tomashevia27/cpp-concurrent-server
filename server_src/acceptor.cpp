@@ -32,7 +32,7 @@ void Acceptor::run() {
 void Acceptor::reap_dead() {
     clients.remove_if([](Client* client) {
         if (client->is_dead()) {
-            delete client;  // Eliminar cliente
+            delete client;
             return true;
         }
         return false;

@@ -11,9 +11,9 @@
 #include "../common_src/thread.h"
 
 #include "client.h"
+#include "message.h"
 
 struct Box {
-    // int id; // nose si es necesario
     // cppcheck-suppress unusedStructMember
     std::string item;
     // cppcheck-suppress unusedStructMember
@@ -33,7 +33,7 @@ private:
     void initializeBoxes();
     void processClientCommands();
     void updateBoxes();
-    void sendMessageToAllClients(const std::string& message);
+    void sendMessageToAllClients(const Message& message);
 
 public:
     Gameloop(Queue<std::tuple<std::string, uint8_t>>& client_commands_queue,

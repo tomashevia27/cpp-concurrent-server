@@ -18,7 +18,7 @@ void Gameloop::initializeBoxes() {
     boxes[4] = {"Shotgun", 10, 0, true};
 }
 
-void Gameloop::sendMessageToAllClients(const std::string& message) {
+void Gameloop::sendMessageToAllClients(const Message& message) {
     for (Client* client: clients) {
         if (!client->is_dead())
             client->pushMessage(message);
@@ -28,7 +28,7 @@ void Gameloop::sendMessageToAllClients(const std::string& message) {
 void Gameloop::processClientCommands() {
     std::tuple<std::string, uint8_t> command;
     while (client_commands_queue.try_pop(command)) {
-        std::string nombre_jugador = std::get<0>(command);
+        std::string player_name = std::get<0>(command);
         uint8_t box_id = std::get<1>(command);
 
         auto box = boxes.find(box_id);
@@ -36,9 +36,10 @@ void Gameloop::processClientCommands() {
             box->second.available = false;
             box->second.remaining_ticks = box->second.respawn_time;
 
-            std::string mensaje = nombre_jugador + " picked up a " + box->second.item;
-            std::cout << mensaje << std::endl;
-            sendMessageToAllClients(mensaje);
+            std::cout << player_name + " picked up a " + box->second.item << std::endl;
+
+            Message message(player_name, box->second.item);
+            sendMessageToAllClients(message);
         }
     }
 }
@@ -50,17 +51,14 @@ void Gameloop::updateBoxes() {
             if (box.remaining_ticks <= 0) {
                 box.available = true;
 
-                std::string mensaje = "A new box has appeared";
-                std::cout << mensaje << std::endl;
-                sendMessageToAllClients(mensaje);
+                std::cout << "A new box has appeared" << std::endl;
+
+                Message message;
+                sendMessageToAllClients(message);
             }
         }
     }
 }
-
-// void Gameloop::sendMessageToAllClients(const std::string& message) {
-//     clients.for_each([&message](Client* client) { client->getQueueServerMsg().push(message); });
-// }
 
 void Gameloop::run() {
     while (_keep_running) {

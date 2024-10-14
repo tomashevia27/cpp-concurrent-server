@@ -57,18 +57,36 @@ void ServerProtocol::sendString(Socket& socket, const std::string& command) {
 std::unordered_map<std::string, uint8_t> reward_map = {
         {"Bazooka", 0x10}, {"Chainsaw", 0x11}, {"Death ray", 0x12}, {"Shotgun", 0x13}};
 
-void ServerProtocol::sendReward(Socket& socket, const std::string& message) {
+// void ServerProtocol::sendReward(Socket& socket, const std::string& message) {
+//     sendByte(socket, 0x06);
+//     sendByte(socket, 0x04);
+//
+//     size_t pos = message.find(" picked up a ");
+//     if (pos == std::string::npos) {
+//         throw std::invalid_argument(
+//                 "Formato incorrecto: no se encontró 'picked up a' en el mensaje.");
+//     }
+//
+//     std::string player_name = message.substr(0, pos);
+//     std::string reward_name = message.substr(pos + 13);  // " picked up a " tiene 13 caracteres
+//
+//     // Buscar el reward_id en el mapa
+//     auto it = reward_map.find(reward_name);
+//     if (it == reward_map.end()) {
+//         throw std::invalid_argument("El nombre del arma no tiene un reward_id asociado.");
+//     }
+//     uint8_t reward_id = it->second;
+//
+//     sendString(socket, player_name);
+//     sendByte(socket, reward_id);
+// }
+
+void ServerProtocol::sendReward(Socket& socket, const Message& message) {
     sendByte(socket, 0x06);
     sendByte(socket, 0x04);
 
-    size_t pos = message.find(" picked up a ");
-    if (pos == std::string::npos) {
-        throw std::invalid_argument(
-                "Formato incorrecto: no se encontró 'picked up a' en el mensaje.");
-    }
-
-    std::string player_name = message.substr(0, pos);
-    std::string reward_name = message.substr(pos + 13);  // " picked up a " tiene 13 caracteres
+    const std::string& player_name = message.get_player_name();
+    const std::string& reward_name = message.get_reward_name();
 
     // Buscar el reward_id en el mapa
     auto it = reward_map.find(reward_name);
@@ -77,7 +95,6 @@ void ServerProtocol::sendReward(Socket& socket, const std::string& message) {
     }
     uint8_t reward_id = it->second;
 
-    // Enviar los datos
     sendString(socket, player_name);
     sendByte(socket, reward_id);
 }

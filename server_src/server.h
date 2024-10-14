@@ -23,7 +23,7 @@ private:
 
 public:
     explicit Server(const std::string& servname);
-
+    void wait_disconnection();
     ~Server();
 };
 

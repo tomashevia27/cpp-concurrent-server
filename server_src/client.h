@@ -12,12 +12,14 @@
 
 #include "client_receiver.h"
 #include "client_sender.h"
+#include "message.h"
 
 class Client {
 private:
     Socket skt_client;  // nose si deberia incluir el protocolo en vez del socket, y que el
                         // protocolo mismo maneje el socket ¿?
-    Queue<std::string, std::deque<std::string>> queue_server_msg;
+    // Queue<std::string, std::deque<std::string>> queue_server_msg;
+    Queue<Message, std::deque<Message>> queue_server_msg;
     Queue<std::tuple<std::string, uint8_t>>& client_commands_queue;
     Receiver receiver;
     Sender sender;
@@ -29,7 +31,8 @@ public:
     // Queue<std::string, std::deque<std::string>>& getQueueServerMsg();
     void client_join();
     void kill();
-    void pushMessage(const std::string& message);
+    // void pushMessage(const std::string& message);
+    void pushMessage(const Message& message);
 
     Client(const Client&) = delete;
     Client& operator=(const Client&) = delete;

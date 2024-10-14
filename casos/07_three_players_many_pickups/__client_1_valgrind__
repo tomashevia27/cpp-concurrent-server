@@ -1,26 +1,26 @@
-==00:00:00:00.000 30036== Memcheck, a memory error detector
-==00:00:00:00.000 30036== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==00:00:00:00.000 30036== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==00:00:00:00.000 30036== Command: ./client 127.0.0.1 1510
-==00:00:00:00.000 30036== Parent PID: 30033
-==00:00:00:00.000 30036== 
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== FILE DESCRIPTORS: 6 open (3 std) at exit.
-==00:00:00:17.114 30036== Open file descriptor 63:
-==00:00:00:17.114 30036==    <inherited from parent>
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== Open file descriptor 10: /home/tomas-hevia/Escritorio/Taller/threads-2024c2-tomashevia27/casos/07_three_players_many_pickups/__client_0_pipe__
-==00:00:00:17.114 30036==    <inherited from parent>
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== Open file descriptor 3: /home/tomas-hevia/Escritorio/Taller/threads-2024c2-tomashevia27/casos/07_three_players_many_pickups/__client_1_valgrind__
-==00:00:00:17.114 30036==    <inherited from parent>
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== HEAP SUMMARY:
-==00:00:00:17.114 30036==     in use at exit: 0 bytes in 0 blocks
-==00:00:00:17.114 30036==   total heap usage: 8 allocs, 8 frees, 82,016 bytes allocated
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== All heap blocks were freed -- no leaks are possible
-==00:00:00:17.114 30036== 
-==00:00:00:17.114 30036== For lists of detected and suppressed errors, rerun with: -s
-==00:00:00:17.114 30036== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==00:00:00:00.000 14091== Memcheck, a memory error detector
+==00:00:00:00.000 14091== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==00:00:00:00.000 14091== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==00:00:00:00.000 14091== Command: ./client 127.0.0.1 1510
+==00:00:00:00.000 14091== Parent PID: 14088
+==00:00:00:00.000 14091== 
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== FILE DESCRIPTORS: 6 open (3 std) at exit.
+==00:00:00:17.127 14091== Open file descriptor 63:
+==00:00:00:17.127 14091==    <inherited from parent>
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== Open file descriptor 10: /home/tomas-hevia/Escritorio/Taller/threads-2024c2-tomashevia27/casos/07_three_players_many_pickups/__client_0_pipe__
+==00:00:00:17.127 14091==    <inherited from parent>
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== Open file descriptor 3: /home/tomas-hevia/Escritorio/Taller/threads-2024c2-tomashevia27/casos/07_three_players_many_pickups/__client_1_valgrind__
+==00:00:00:17.127 14091==    <inherited from parent>
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== HEAP SUMMARY:
+==00:00:00:17.127 14091==     in use at exit: 0 bytes in 0 blocks
+==00:00:00:17.127 14091==   total heap usage: 8 allocs, 8 frees, 82,016 bytes allocated
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== All heap blocks were freed -- no leaks are possible
+==00:00:00:17.127 14091== 
+==00:00:00:17.127 14091== For lists of detected and suppressed errors, rerun with: -s
+==00:00:00:17.127 14091== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
