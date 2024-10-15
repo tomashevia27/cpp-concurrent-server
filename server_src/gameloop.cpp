@@ -31,7 +31,7 @@ void Gameloop::processClientCommands() {
 
             std::cout << player_name + " picked up a " + box.item << std::endl;
 
-            Message message(player_name, box.reward_id);
+            Message message(BOX_PICKED, player_name, box.reward_id);
             clients.sendMessageToClients(message);
         }
     }
@@ -46,7 +46,7 @@ void Gameloop::updateBoxes() {
 
                 std::cout << "A new box has appeared" << std::endl;
 
-                Message message;
+                Message message(BOX_APPEARED);
                 clients.sendMessageToClients(message);
             }
         }

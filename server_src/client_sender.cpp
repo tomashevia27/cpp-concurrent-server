@@ -16,6 +16,9 @@ void Sender::run() {
             }
         } catch (const ClosedQueue&) {
             Thread::stop();
+        } catch (const std::exception& e) {
+            std::cerr << "Error en Sender: " << e.what()
+                      << std::endl;  // Captura y muestra errores desconocidos
         }
     }
 }

@@ -26,5 +26,5 @@ void Acceptor::run() {
     } catch (std::exception& e) {
         std::cerr << "Error en Acceptor: " << e.what() << std::endl;
     }
-    clients.clear_and_delete();  // ¿? llega en algun momento a aca ¿?
+    clients.clear_and_delete();
 }

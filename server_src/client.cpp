@@ -6,8 +6,7 @@ Client::Client(Socket&& skt, Queue<std::tuple<std::string, uint8_t>>& client_com
         skt_client(std::move(skt)),
         client_commands_queue(client_commands_queue),
         receiver(skt_client, client_commands_queue),
-        sender(skt_client, queue_server_msg),
-        dead(false) {
+        sender(skt_client, queue_server_msg) {
     receiver.start();
     sender.start();
 }

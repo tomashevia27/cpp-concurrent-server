@@ -1,6 +1,5 @@
 #include "client_receiver.h"
 
-#include "../common_src/exceptions.h"
 #include "../common_src/liberror.h"
 
 #include "client.h"
@@ -16,11 +15,10 @@ void Receiver::run() {
                     ServerProtocol::receiveData(skt_client);
             client_commands_queue.push(comando_recibido);
         }
-    } catch (const LibError&) {
+    } catch (const LibError& lib_error) {
+        _is_alive = false;
+    } catch (const std::exception& e) {
+        std::cerr << "Error en Receiver: " << e.what() << std::endl;
         _is_alive = false;
     }
-    // /*catch (const std::exception& e) {
-    // std::cerr << "Error en Receiver: " << e.what() << std::endl;
-    // client.kill();  // Manejo de error genérico.
-    //}
 }

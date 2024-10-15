@@ -17,7 +17,13 @@ private:
     Queue<std::tuple<std::string, uint8_t>>& client_commands_queue;
 
 public:
+    // Construye el Receiver, asignando las referencias de skt_client y client_commands_queue
+    // recibidas por parámetro
     Receiver(Socket& socket, Queue<std::tuple<std::string, uint8_t>>& client_commands_queue);
+
+    // Mientras el hilo este corriendo, recibira comandos desde el cliente mediante un protocolo
+    // definido Se bloquea mientras espera recibir los comandos. Cada comando recibido lo pushea a
+    // la client_commands_queue Si se cierra el socket, el Receiver se detendra.
     void run() override;
 
     Receiver(const Receiver&) = delete;

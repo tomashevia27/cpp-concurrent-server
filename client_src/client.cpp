@@ -13,9 +13,7 @@ void Cliente::enviarMensaje(const std::string& user_name, const std::string& use
     std::string id_str = user_input.substr(7);
     int id_box = std::atoi(id_str.c_str());
     if (id_box >= 1 && id_box <= 4) {
-        protocolo.pedirCaja(user_name, id_box);  // La excepción sube si hay un error.
-    } else {
-        std::cerr << "ID de caja no válido. Debe estar entre 1 y 4." << std::endl;
+        protocolo.pedirCaja(user_name, id_box);
     }
 }
 
@@ -43,10 +41,7 @@ void Cliente::run() {
 
         if (user_input == "Exit") {
             protocolo.cerrarConexion();
-            break;
-        }
-
-        if (user_input.compare(0, 7, "Pickup ") == 0) {
+        } else if (user_input.compare(0, 7, "Pickup ") == 0) {
             enviarMensaje(user_name, user_input);
         } else if (user_input.compare(0, 5, "Read ") == 0) {
             recibirMensajes(user_input);

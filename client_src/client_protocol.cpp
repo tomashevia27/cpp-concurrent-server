@@ -30,7 +30,7 @@ char ProtocoloCliente::recibirByte() {
     char byte;
     skt.recvall(&byte, sizeof(byte), &was_closed);
     if (was_closed) {
-        throw LibError(errno, "Error: fallo en la recepción del byte.");
+        throw LibError(errno, "socket closed");
     }
     return byte;
 }
@@ -39,14 +39,14 @@ std::string ProtocoloCliente::recibirString() {
     uint16_t string_length;
     skt.recvall((char*)(&string_length), sizeof(string_length), &was_closed);
     if (was_closed) {
-        throw LibError(errno, "Error: fallo en la recepción de la longitud del nombre.");
+        throw LibError(errno, "socket closed");
     }
     string_length = ntohs(string_length);
 
     std::string buffer(string_length, '\0');
     skt.recvall(buffer.data(), string_length, &was_closed);
     if (was_closed) {
-        throw LibError(errno, "Error: fallo en la recepción del nombre del jugador.");
+        throw LibError(errno, "socket closed");
     }
     return buffer;
 }
@@ -61,9 +61,9 @@ Message ProtocoloCliente::recibirMensaje() {
     if (second_byte == 0x04) {
         const std::string& player_name = recibirString();
         char reward_id = recibirByte();
-        return Message(player_name, reward_id);
+        return Message(BOX_PICKED, player_name, reward_id);
     } else if (second_byte == 0x05) {
-        return Message();
+        return Message(BOX_APPEARED);
     } else {
         throw std::runtime_error("Error: tipo de mensaje desconocido.");
     }

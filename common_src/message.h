@@ -19,8 +19,13 @@ private:
     std::string weapon_name;
 
 public:
-    Message(const std::string& player_name, const uint8_t& reward_id);
-    Message();
+    // Construye el mensaje con el player_name y el reward_id. se encarga de asignar un weapon_name
+    // segun el reward_id recibido Recomendado usar para mensajes del tipo BOX_PICKUP
+    Message(message_type type, const std::string& player_name, const uint8_t& reward_id);
+
+    // Construye el mensaje solo con el tipo indicado por parametro, los demas atributos los
+    // inicializa vacios o en 0 Recomendado usar para mensajes del tipo BOX_APPEARED
+    explicit Message(message_type type);
 
     message_type get_type() const;
     const std::string& getPlayerName() const;
