@@ -12,35 +12,17 @@ Client::Client(Socket&& skt, Queue<std::tuple<std::string, uint8_t>>& client_com
     sender.start();
 }
 
-// void Client::pushMessage(const std::string& message) { queue_server_msg.push(message); }
 void Client::pushMessage(const Message& message) { queue_server_msg.push(message); }
 
-void Client::kill() {
-    if (receiver.is_alive())
-        receiver.stop();
-    if (sender.is_alive())
-        sender.stop();
-    queue_server_msg.close();
-    skt_client.shutdown(SHUT_RDWR);
-    dead = true;
-}
-
-bool Client::is_dead() {
-    if (!dead && !receiver.is_alive())
-        kill();
-    return dead;
-}
-
-void Client::client_join() {
-    receiver.join();
-    sender.join();
-}
+bool Client::is_dead() { return !receiver.is_alive() || !sender.is_alive(); }
 
 Client::~Client() {
     if (receiver.is_alive())
         receiver.stop();
     if (sender.is_alive())
         sender.stop();
+    queue_server_msg.close();
+    skt_client.shutdown(SHUT_RDWR);
     receiver.join();
     sender.join();
 }

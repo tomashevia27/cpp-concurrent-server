@@ -22,8 +22,6 @@ public:
 
     Receiver(const Receiver&) = delete;
     Receiver& operator=(const Receiver&) = delete;
-
-    ~Receiver();
 };
 
 #endif  // CLIENT_RECEIVER_H

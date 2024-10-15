@@ -20,8 +20,6 @@ public:
 
     Sender(const Sender&) = delete;
     Sender& operator=(const Sender&) = delete;
-
-    ~Sender();
 };
 
 #endif  // CLIENT_SENDER_H

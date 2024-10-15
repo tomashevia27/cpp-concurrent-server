@@ -22,10 +22,6 @@ void Server::wait_disconnection() {
     while (input != "q") {
         std::getline(std::cin, input);
     }
-
-    //    do {   con esto tiraba error!
-    //        std::getline(std::cin, input); // deberia chequear error???
-    //    } while (input != "q");
 }
 
 Server::~Server() {

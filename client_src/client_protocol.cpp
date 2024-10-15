@@ -29,21 +29,6 @@ void ProtocoloCliente::pedirCaja(const std::string& username, int id_box) {
         throw LibError(errno, "socket closed");
 }
 
-std::string getWeaponName(char reward_id) {
-    switch (reward_id) {
-        case 0x10:
-            return "Bazooka";
-        case 0x11:
-            return "Chainsaw";
-        case 0x12:
-            return "Death ray";
-        case 0x13:
-            return "Shotgun";
-        default:
-            return "";
-    }
-}
-
 char ProtocoloCliente::recibirByte() {
     char byte;
     int r = skt.recvall(&byte, sizeof(byte), &was_closed);
@@ -80,10 +65,8 @@ Message ProtocoloCliente::recibirMensaje() {
     if (second_byte == 0x04) {
         const std::string& player_name = recibirString();
         char reward_id = recibirByte();
-        std::string weapon_name = getWeaponName(reward_id);
-        // esto del weapon name por ahi deberia estar dentro del mensaje?¡??
 
-        Message received_message(player_name, weapon_name);
+        Message received_message(player_name, reward_id);
         return received_message;
 
     } else if (second_byte == 0x05) {

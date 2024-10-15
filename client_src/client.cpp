@@ -22,13 +22,30 @@ void Cliente::enviarMensaje(const std::string& user_name, const std::string& use
     }
 }
 
+std::string getWeaponName(char reward_id) {
+    switch (reward_id) {
+        case 0x10:
+            return "Bazooka";
+        case 0x11:
+            return "Chainsaw";
+        case 0x12:
+            return "Death ray";
+        case 0x13:
+            return "Shotgun";
+        default:
+            return "";
+    }
+}
+
+
 void Cliente::recibirMensajes(const std::string& user_input) {
     std::string n_str = user_input.substr(5);
     int n = std::atoi(n_str.c_str());
     for (int i = 0; i < n; ++i) {
         Message message = protocolo.recibirMensaje();
         if (message.get_type() == BOX_PICKED)
-            std::cout << message.get_player_name() + " picked up a " + message.get_reward_name()
+            std::cout << message.get_player_name() + " picked up a " +
+                                 getWeaponName((char)message.get_reward_id())
                       << std::endl;
         else
             std::cout << "A new box has appeared" << std::endl;

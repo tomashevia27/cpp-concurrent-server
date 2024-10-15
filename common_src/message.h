@@ -11,15 +11,15 @@ class Message {
 private:
     message_type type;
     std::string player_name;
-    std::string reward_name;
+    uint8_t reward_id;
 
 public:
-    Message(const std::string& player_name, const std::string& reward_name);
+    Message(const std::string& player_name, const uint8_t& reward_id);
     Message();
 
     message_type get_type() const;
     const std::string& get_player_name() const;
-    const std::string& get_reward_name() const;
+    const uint8_t get_reward_id() const;
 };
 
 #endif  // MESSAGE_H

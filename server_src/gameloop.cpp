@@ -5,24 +5,16 @@
 #include <string>
 
 Gameloop::Gameloop(Queue<std::tuple<std::string, uint8_t>>& client_commands_queue,
-                   ThreadSafeList<Client*>& clients):
+                   ThreadSafeClientList& clients):
         client_commands_queue(client_commands_queue), clients(clients) {
     initializeBoxes();
 }
 
 void Gameloop::initializeBoxes() {
-    // chequear lo del id, raro que repita dos veces!
-    boxes[1] = {"Bazooka", 15, 0, true};
-    boxes[2] = {"Chainsaw", 5, 0, true};
-    boxes[3] = {"Death ray", 20, 0, true};
-    boxes[4] = {"Shotgun", 10, 0, true};
-}
-
-void Gameloop::sendMessageToAllClients(const Message& message) {
-    for (Client* client: clients) {
-        if (!client->is_dead())
-            client->pushMessage(message);
-    }
+    boxes = {{"Bazooka", 0x10, 15, 0, true},
+             {"Chainsaw", 0x11, 5, 0, true},
+             {"Death ray", 0x12, 20, 0, true},
+             {"Shotgun", 0x13, 10, 0, true}};
 }
 
 void Gameloop::processClientCommands() {
@@ -31,21 +23,22 @@ void Gameloop::processClientCommands() {
         std::string player_name = std::get<0>(command);
         uint8_t box_id = std::get<1>(command);
 
-        auto box = boxes.find(box_id);
-        if (box != boxes.end() && box->second.available) {
-            box->second.available = false;
-            box->second.remaining_ticks = box->second.respawn_time;
+        auto& box = boxes[box_id - 1];
 
-            std::cout << player_name + " picked up a " + box->second.item << std::endl;
+        if (box.available) {
+            box.available = false;
+            box.remaining_ticks = box.respawn_time;
 
-            Message message(player_name, box->second.item);
-            sendMessageToAllClients(message);
+            std::cout << player_name + " picked up a " + box.item << std::endl;
+
+            Message message(player_name, box.reward_id);
+            clients.sendMessageToClients(message);
         }
     }
 }
 
 void Gameloop::updateBoxes() {
-    for (auto& [id, box]: boxes) {
+    for (auto& box: boxes) {
         if (!box.available) {
             box.remaining_ticks--;
             if (box.remaining_ticks <= 0) {
@@ -54,7 +47,7 @@ void Gameloop::updateBoxes() {
                 std::cout << "A new box has appeared" << std::endl;
 
                 Message message;
-                sendMessageToAllClients(message);
+                clients.sendMessageToClients(message);
             }
         }
     }

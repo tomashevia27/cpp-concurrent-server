@@ -24,5 +24,3 @@ void Receiver::run() {
     // client.kill();  // Manejo de error genérico.
     //}
 }
-
-Receiver::~Receiver() = default;
