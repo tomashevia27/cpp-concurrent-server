@@ -1,23 +1,23 @@
-==00:00:00:00.000 9978== Memcheck, a memory error detector
-==00:00:00:00.000 9978== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==00:00:00:00.000 9978== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==00:00:00:00.000 9978== Command: ./server 1504
-==00:00:00:00.000 9978== Parent PID: 9976
-==00:00:00:00.000 9978== 
-==00:00:00:26.964 9978== 
-==00:00:00:26.964 9978== FILE DESCRIPTORS: 5 open (3 std) at exit.
-==00:00:00:26.964 9978== Open file descriptor 63:
-==00:00:00:26.964 9978==    <inherited from parent>
-==00:00:00:26.964 9978== 
-==00:00:00:26.964 9978== Open file descriptor 3: /home/tomas-hevia/Escritorio/Taller/threads-2024c2-tomashevia27/casos/06_three_players_respawn_pickup_again/__server_valgrind__
-==00:00:00:26.964 9978==    <inherited from parent>
-==00:00:00:26.964 9978== 
-==00:00:00:26.964 9978== 
-==00:00:00:26.964 9978== HEAP SUMMARY:
-==00:00:00:26.964 9978==     in use at exit: 0 bytes in 0 blocks
-==00:00:00:26.964 9978==   total heap usage: 56 allocs, 56 frees, 91,800 bytes allocated
-==00:00:00:26.964 9978== 
-==00:00:00:26.964 9978== All heap blocks were freed -- no leaks are possible
-==00:00:00:26.964 9978== 
-==00:00:00:26.964 9978== For lists of detected and suppressed errors, rerun with: -s
-==00:00:00:26.964 9978== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==00:00:00:00.000 15353== Memcheck, a memory error detector
+==00:00:00:00.000 15353== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==00:00:00:00.000 15353== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==00:00:00:00.000 15353== Command: ./server 1504
+==00:00:00:00.000 15353== Parent PID: 15351
+==00:00:00:00.000 15353== 
+==00:00:00:26.996 15353== 
+==00:00:00:26.996 15353== FILE DESCRIPTORS: 5 open (3 std) at exit.
+==00:00:00:26.996 15353== Open file descriptor 63:
+==00:00:00:26.996 15353==    <inherited from parent>
+==00:00:00:26.996 15353== 
+==00:00:00:26.996 15353== Open file descriptor 3: /home/tomas-hevia/Escritorio/Taller/threads-2024c2-tomashevia27/casos/06_three_players_respawn_pickup_again/__server_valgrind__
+==00:00:00:26.996 15353==    <inherited from parent>
+==00:00:00:26.996 15353== 
+==00:00:00:26.996 15353== 
+==00:00:00:26.996 15353== HEAP SUMMARY:
+==00:00:00:26.996 15353==     in use at exit: 0 bytes in 0 blocks
+==00:00:00:26.996 15353==   total heap usage: 56 allocs, 56 frees, 91,800 bytes allocated
+==00:00:00:26.996 15353== 
+==00:00:00:26.996 15353== All heap blocks were freed -- no leaks are possible
+==00:00:00:26.996 15353== 
+==00:00:00:26.996 15353== For lists of detected and suppressed errors, rerun with: -s
+==00:00:00:26.996 15353== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

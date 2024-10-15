@@ -1,7 +1,6 @@
 #include "server_protocol.h"
 
 #include <stdexcept>
-#include <unordered_map>
 #include <vector>
 
 #include <arpa/inet.h>

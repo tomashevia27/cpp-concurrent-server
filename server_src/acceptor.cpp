@@ -1,7 +1,5 @@
 #include "acceptor.h"
 
-#include <sys/socket.h>
-
 #include "../common_src/liberror.h"
 
 Acceptor::Acceptor(Socket& server_socket, ThreadSafeClientList& clients,

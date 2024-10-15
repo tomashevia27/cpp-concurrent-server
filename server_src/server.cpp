@@ -25,8 +25,8 @@ void Server::wait_disconnection() {
 }
 
 Server::~Server() {
-    socket.shutdown(SHUT_RDWR);  // al cerrar el socket, el Acceptor catchea la excepcion y se
-                                 // encarga de terminar todo.
+    socket.shutdown(SHUT_RDWR);
+    acceptor.stop();
     gameloop.stop();
     acceptor.join();
     gameloop.join();

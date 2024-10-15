@@ -58,7 +58,6 @@ void Gameloop::run() {
         processClientCommands();
         updateBoxes();
 
-        std::this_thread::sleep_for(
-                std::chrono::milliseconds(200));  // Control del tiempo (5 iteraciones por segundo)
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 }

@@ -2,9 +2,6 @@
 
 #include <iostream>
 #include <stdexcept>
-#include <vector>
-
-#include "../common_src/liberror.h"
 
 Cliente::Cliente(const std::string& hostname, const std::string& servname):
         protocolo(hostname, servname) {}

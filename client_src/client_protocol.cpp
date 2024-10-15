@@ -1,13 +1,10 @@
 #include "client_protocol.h"
 
 #include <cstdint>
-#include <cstring>
-#include <iostream>
 
 #include <arpa/inet.h>
 
 #include "../common_src/liberror.h"
-#include "../common_src/socket.h"
 
 ProtocoloCliente::ProtocoloCliente(const std::string& hostname, const std::string& servname):
         hostname(hostname), skt(hostname.c_str(), servname.c_str()), was_closed(false) {}
