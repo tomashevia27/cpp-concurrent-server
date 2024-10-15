@@ -2,6 +2,8 @@
 #include <iostream>
 #include <vector>
 
+#include "../common_src/liberror.h"
+
 #include "client.h"
 
 int main(int argc, char const* argv[]) {
@@ -16,8 +18,12 @@ int main(int argc, char const* argv[]) {
     try {
         Cliente cliente(hostname, servname);
         cliente.run();
-    } catch (const std::runtime_error& e) {  // esta bien catcheada esta excepción?
-        std::cerr << "Error: " << e.what() << std::endl;
+    } catch (const LibError& e) {
+        std::cerr << "Ocurrio un error en la comunicacion con el servidor: " << e.what()
+                  << std::endl;
+        return 1;
+    } catch (const std::exception& e) {
+        std::cerr << "Error inesperado: " << e.what() << std::endl;
         return 1;
     }
 

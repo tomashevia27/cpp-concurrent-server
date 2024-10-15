@@ -32,8 +32,8 @@ void ServerProtocol::sendReward(Socket& socket, const Message& message) {
     sendByte(socket, 0x06);
     sendByte(socket, 0x04);
 
-    const std::string& player_name = message.get_player_name();
-    uint8_t reward_id = message.get_reward_id();
+    const std::string& player_name = message.getPlayerName();
+    uint8_t reward_id = message.getRewardId();
 
     sendString(socket, player_name);
     sendByte(socket, reward_id);
