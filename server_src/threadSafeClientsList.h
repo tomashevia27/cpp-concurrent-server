@@ -30,12 +30,14 @@ public:
 
     void remove_dead_clients() {
         std::lock_guard<std::mutex> lock(mtx);
+        // No estas haciendo join
         list.remove_if([](Client* client) { return client->is_dead(); });
     }
 
     void clear_and_delete() {
         std::lock_guard<std::mutex> lock(mtx);
         for (auto& client: list) {
+            // No estas haciendo ni el stop/kill ni el join
             delete client;
         }
         list.clear();
